@@ -13,8 +13,16 @@ function embedUrl(url: string): string | null {
   return null;
 }
 
-function VideoCard({ video, index }: { video: Video; index: number }) {
-  const { t } = useLanguage();
+function VideoCard({ video: base, index }: { video: Video; index: number }) {
+  const { t, language } = useLanguage();
+  const en = language === "en";
+  const video = {
+    ...base,
+    titulo: (en && base.tituloEn) || base.titulo,
+    descripcion: (en && base.descripcionEn) || base.descripcion,
+    url: (en && base.urlEn) || base.url,
+    miniatura: (en && base.miniaturaEn) || base.miniatura,
+  };
   const embed = video.url ? embedUrl(video.url) : null;
   const isMp4 = !!video.url && /\.mp4(\?.*)?$/i.test(video.url);
 
@@ -38,6 +46,7 @@ function VideoCard({ video, index }: { video: Video; index: number }) {
           />
         ) : isMp4 ? (
           <video
+            key={video.url}
             src={video.url}
             poster={video.miniatura}
             controls
