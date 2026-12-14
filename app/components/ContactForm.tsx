@@ -127,10 +127,10 @@ export default function ContactForm() {
 
                 <div className="space-y-4 sm:space-y-6 max-w-md mx-auto lg:mx-0">
                   {[
-                    { icon: Brain, text: t("contact.aiTalentMatching") },
-                    { icon: TrendingUp, text: t("contact.reduceTimeToHire") },
-                    { icon: Users, text: t("contact.accessToTalent") },
-                    { icon: CheckCircle, text: t("contact.retentionRate") },
+                    { icon: Zap, text: t("contact.aiTalentMatching") },
+                    { icon: Brain, text: t("contact.reduceTimeToHire") },
+                    { icon: CheckCircle, text: t("contact.accessToTalent") },
+                    { icon: Users, text: t("contact.retentionRate") },
                   ].map((item, index) => (
                     <motion.div
                       key={index}
