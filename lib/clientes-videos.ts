@@ -44,6 +44,11 @@ export type Video = {
   url?: string;
   /** Miniatura opcional en public/, p. ej. "/videos/portada.jpg". */
   miniatura?: string;
+  /** Versión en inglés (opcional): se muestra cuando la web está en EN. */
+  tituloEn?: string;
+  descripcionEn?: string;
+  urlEn?: string;
+  miniaturaEn?: string;
   esEjemplo?: boolean;
 };
 
@@ -86,5 +91,9 @@ export const VIDEOS: Video[] = [
     descripcion: "Así combinamos agentes de IA y entrevistas personales para encontrar el talento que necesitas.",
     url: "/videos/botic-metodologia-ia.mp4",
     miniatura: "/videos/botic-metodologia-ia.jpg",
+    tituloEn: "Hire 5 qualified candidates in 5 days",
+    descripcionEn: "How we combine AI agents and personal interviews to find the talent you need.",
+    urlEn: "/videos/botic-methodology-ai-en.mp4",
+    miniaturaEn: "/videos/botic-methodology-ai-en.jpg",
   },
 ];
