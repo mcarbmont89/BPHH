@@ -229,11 +229,10 @@ export default function TrustpilotReviews() {
   return (
     <section id="resenas" className="py-16 md:py-20 bg-white scroll-mt-20">
       <div className="container mx-auto px-4">
-        <div className="mb-8 flex flex-col gap-2 md:mb-10 md:flex-row md:items-end md:justify-between">
-          <h2 className="text-3xl font-bold tracking-tight text-gray-900 md:text-4xl">
+        <div className="mb-8 md:mb-10">
+          <h2 className="text-center text-3xl font-bold tracking-tight text-gray-900 md:text-4xl">
             {en ? "What clients and candidates say" : "Lo que dicen clientes y candidatos"}
           </h2>
-          <p className="text-sm text-gray-500">{en ? "Client testimonials and verified reviews on Trustpilot" : "Testimonios de clientes y reseñas verificadas en Trustpilot"}</p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:gap-5">
