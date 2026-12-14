@@ -80,7 +80,7 @@ export default function ClientesVideos() {
           transition={{ duration: 0.5 }}
           className="mx-auto max-w-2xl text-center"
         >
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-gray-900">
             {t("clientesVideos.videosTitle")}
           </h2>
         </motion.div>

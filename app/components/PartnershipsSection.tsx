@@ -52,7 +52,7 @@ export default function PartnershipsSection() {
         <div className="flex flex-col items-center text-center mb-10">
           {/* Label "Alianzas estratégicas" removed */}
 
-          <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }} className="text-4xl font-bold mb-3 text-boticPurple">
+          <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }} className="mb-3 text-3xl md:text-5xl font-bold tracking-tight text-gray-900">
             {t("services.partnerships.title")}
           </motion.h2>
 
