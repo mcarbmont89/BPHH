@@ -87,7 +87,13 @@ export default function ClientesVideos() {
         </motion.div>
 
         {VIDEOS.length > 0 && (
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div
+            className={
+              VIDEOS.length === 1
+                ? "mx-auto mt-10 max-w-4xl"
+                : "mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+            }
+          >
             {VIDEOS.map((video, i) => (
               <VideoCard key={`${video.titulo}-${i}`} video={video} index={i} />
             ))}

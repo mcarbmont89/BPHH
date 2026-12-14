@@ -82,20 +82,9 @@ export const CLIENTES: Cliente[] = [
 
 export const VIDEOS: Video[] = [
   {
-    titulo: "Vídeo de ejemplo: cómo trabajamos",
-    descripcion: "Sustituye esta tarjeta por un vídeo real en lib/clientes-videos.ts.",
-    esEjemplo: true,
+    titulo: "De briefing a 5 candidatos en 5 días",
+    descripcion: "Así combinamos agentes de IA y entrevistas personales para encontrar el talento que necesitas.",
+    url: "/videos/botic-metodologia-ia.mp4",
+    miniatura: "/videos/botic-metodologia-ia.jpg",
   },
-  {
-    titulo: "Vídeo de ejemplo: un caso de éxito",
-    descripcion: "Pega aquí la URL de YouTube o Vimeo y borra esEjemplo.",
-    esEjemplo: true,
-  },
-  {
-    titulo: "Vídeo de ejemplo: testimonio de cliente",
-    descripcion: "También vale un archivo .mp4 guardado en public/videos/.",
-    esEjemplo: true,
-  },
-  // Ejemplo real (descomenta y adapta):
-  // { titulo: "Así contratamos en 21 días", descripcion: "...", url: "https://www.youtube.com/watch?v=XXXX" },
 ];
