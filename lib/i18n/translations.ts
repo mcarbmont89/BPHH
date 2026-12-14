@@ -436,7 +436,7 @@ export const translations = {
     clientesVideos: {
       title: "Companies that already hire with us",
       videosTitle: "How we work, on video",
-      subtitle: "Some of the teams we have helped grow, and how we work, on video.",
+      subtitle: "From your briefing to five qualified candidates in five days: AI agents plus personal interviews.",
       exampleBadge: "Example",
       videoPlaceholder: "Your video here",
     },
@@ -1371,7 +1371,7 @@ export const translations = {
     clientesVideos: {
       title: "Empresas que ya contratan con nosotros",
       videosTitle: "Cómo trabajamos, en vídeo",
-      subtitle: "Algunos de los equipos a los que hemos ayudado a crecer, y cómo trabajamos, en vídeo.",
+      subtitle: "De tu briefing a cinco candidatos cualificados en cinco días: agentes de IA y entrevistas personales.",
       exampleBadge: "Ejemplo",
       videoPlaceholder: "Tu vídeo aquí",
     },
