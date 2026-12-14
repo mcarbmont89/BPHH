@@ -91,7 +91,7 @@ export default function ClientLogos() {
     <section id="clientes" className="botic-proof scroll-mt-20 bg-gray-50"><style>{`@keyframes botic-scroll-logos{from{transform:translateX(0)}to{transform:translateX(-50%)}} .botic-proof-color{position:absolute;opacity:0} .botic-proof-item:hover .botic-proof-color{opacity:1} .botic-proof-mono{filter:grayscale(1);opacity:.55} @media (prefers-reduced-motion: reduce){.botic-proof-track{animation:none!important}}`}</style>
       <div className="botic-proof-inner w-full">
         <div className="container mx-auto px-4">
-          <h2 className="botic-proof-title mx-auto w-full text-center text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
+          <h2 style={{ maxWidth: "none" }} className="botic-proof-title mx-auto w-full text-center text-3xl md:text-5xl font-bold tracking-tight text-gray-900">
             {t("clientesVideos.title")}
           </h2>
         </div>

@@ -14,7 +14,7 @@ export default function TalentDemoBanner() {
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 p-10 text-center">
 
           {/* Title */}
-          <h2 className="mt-4 text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">{t("talentDemoBanner.title")}</h2>
+          <h2 className="mt-4 text-3xl md:text-5xl font-bold tracking-tight text-gray-900">{t("talentDemoBanner.title")}</h2>
 
           {/* Description */}
           <p className="mt-4 text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">{t("talentDemoBanner.description")}</p>
