@@ -576,10 +576,10 @@ export const translations = {
       other: "Other",
       getInTouch: "Get in Touch",
       whyPartnerWithUs: "Why Partner With Us",
-      aiTalentMatching: "AI talent matching with 93% accuracy",
-      reduceTimeToHire: "Reduce time-to-hire by up to 60%",
-      accessToTalent: "Access to 10,000+ pre-vetted professionals",
-      retentionRate: "82% retention rate after 2+ years",
+      aiTalentMatching: "5 days after the initial briefing, we present your 5 candidates",
+      reduceTimeToHire: "You rely on our AI agents, which analyse more than 200 million profiles",
+      accessToTalent: "Only candidates with an 80% or higher match make it through",
+      retentionRate: "Every candidate interviewed by us, with our report and their CV",
       aiPoweredRecruitment: "AI-Powered Recruitment",
       form: {
         name: {
@@ -1512,10 +1512,10 @@ export const translations = {
       other: "Otro",
       getInTouch: "Agendar reunión",
       whyPartnerWithUs: "Por qué trabajar con nosotros",
-      aiTalentMatching: "Matching de talento con IA con un 93% de precisión",
-      reduceTimeToHire: "Reduce el tiempo de contratación hasta en un 60%",
-      accessToTalent: "Acceso a más de 10,000 profesionales pre-evaluados",
-      retentionRate: "Tasa de retención del 82% después de más de 2 años",
+      aiTalentMatching: "Necesitamos 5 días tras el briefing inicial para presentarte a tus 5 candidatos",
+      reduceTimeToHire: "Te apoyarás en nuestros agentes de IA, que analizan más de 200 millones de perfiles",
+      accessToTalent: "Solo pasan quienes superan el 80 % de encaje con la vacante",
+      retentionRate: "Cada candidato, entrevistado por nosotros, con su informe y su CV",
       aiPoweredRecruitment: "Reclutamiento Impulsado por IA",
       form: {
         name: {
