@@ -136,7 +136,7 @@ export default function Industries() {
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-gray-900">
             {t("industries.title")}
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">{t("industries.subtitle")}</p>
+          
         </div>
 
         {/* Carrusel unificado (móvil y escritorio) */}

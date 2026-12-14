@@ -83,7 +83,6 @@ export default function ClientesVideos() {
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
             {t("clientesVideos.videosTitle")}
           </h2>
-          <p className="mt-3 text-slate-600">{t("clientesVideos.subtitle")}</p>
         </motion.div>
 
         {VIDEOS.length > 0 && (

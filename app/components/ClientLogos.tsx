@@ -89,11 +89,13 @@ export default function ClientLogos() {
 
   return (
     <section id="clientes" className="botic-proof scroll-mt-20 bg-gray-50"><style>{`@keyframes botic-scroll-logos{from{transform:translateX(0)}to{transform:translateX(-50%)}} .botic-proof-color{position:absolute;opacity:0} .botic-proof-item:hover .botic-proof-color{opacity:1} .botic-proof-mono{filter:grayscale(1);opacity:.55} @media (prefers-reduced-motion: reduce){.botic-proof-track{animation:none!important}}`}</style>
-      <div className="botic-proof-inner container mx-auto px-4">
-        <h2 className="botic-proof-title text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
-          {t("clientesVideos.title")}
-        </h2>
-        <div className="botic-proof-box" style={{ overflow: "hidden", height: 180, display: "flex", alignItems: "center", background: "#fff", width: "100%" }}>
+      <div className="botic-proof-inner w-full">
+        <div className="container mx-auto px-4">
+          <h2 className="botic-proof-title mx-auto w-full text-center text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
+            {t("clientesVideos.title")}
+          </h2>
+        </div>
+        <div className="botic-proof-box" style={{ overflow: "hidden", height: 180, display: "flex", alignItems: "center", background: "#fff", width: "100%", borderRadius: 0, borderLeft: "none", borderRight: "none" }}>
           <div
             className="botic-proof-rows" style={{ display: "flex", flexDirection: "column", gap: 26, width: "100%" }}
             role="img"
