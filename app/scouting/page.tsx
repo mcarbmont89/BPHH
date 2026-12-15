@@ -20,7 +20,7 @@ const copy = {
     tag: "Scouting estratégico",
     h1a: "Conectamos tu empresa",
     h1b: "con los socios adecuados.",
-    sub: "Inversores, compradores, socios tecnológicos y alianzas en España, Portugal, Francia, Suiza y más. Un programa confidencial, a medida y acelerado con IA.",
+    sub: "Inversores, compradores, socios tecnológicos y alianzas en Europa, Dubái y San Francisco. Un programa confidencial, a medida y acelerado con IA.",
     cta: "Cuéntanos qué buscas",
     lookTitle: "Qué buscamos para ti",
     look: ["Inversores", "Compradores", "Socios tecnológicos", "Alianzas estratégicas", "Proveedores", "Clientes"],
@@ -43,12 +43,12 @@ const copy = {
     quote: "Botic Partners ha sido un socio de confianza para Synthara, apoyándonos tanto en desarrollo de negocio como en captación de talento. Cercanos, profesionales y siempre rápidos en responder.",
     role: "CEO y fundador, Synthara AG",
     marketsTitle: "Dónde trabajamos",
-    markets: ["España", "Portugal", "Francia", "Alemania", "Suiza", "Reino Unido", "EE. UU."],
+    markets: ["España", "Portugal", "Francia", "Alemania", "Suiza", "Reino Unido", "Dubái (EAU)", "San Francisco (EE. UU.)"],
     contactTitle: "Hablemos de tu próximo movimiento",
     contactSub: "Cuéntanos qué buscas y te respondemos en menos de 24 horas.",
     contactBtn: "Escríbenos",
     floating: ["Mapeo del mercado", "Contacto con la dirección", "Primera reunión"],
-    bandItems: [["5", "pasos, de la estrategia al cierre"], ["7", "mercados, en Europa y EE. UU."], ["100 %", "confidencial"]],
+    bandItems: [["5", "pasos, de la estrategia al cierre"], ["8", "mercados, de San Francisco a Dubái"], ["100 %", "confidencial"]],
     lookSub: "Tú defines el tipo de socio. Nosotros lo encontramos y abrimos la conversación.",
   },
   en: {
@@ -78,12 +78,12 @@ const copy = {
     quote: "Botic Partners has been a trusted partner for Synthara, supporting us in both business development and talent acquisition. Approachable, professional, and always quick to respond.",
     role: "CEO & Founder, Synthara AG",
     marketsTitle: "Where we work",
-    markets: ["Spain", "Portugal", "France", "Germany", "Switzerland", "UK", "USA"],
+    markets: ["Spain", "Portugal", "France", "Germany", "Switzerland", "UK", "Dubai (UAE)", "San Francisco (USA)"],
     contactTitle: "Let's talk about your next move",
     contactSub: "Tell us what you are looking for and we will reply within 24 hours.",
     contactBtn: "Email us",
     floating: ["Market mapping", "C-level outreach", "First meeting"],
-    bandItems: [["5", "steps, from strategy to closing"], ["7", "markets across Europe and the US"], ["100%", "confidential"]],
+    bandItems: [["5", "steps, from strategy to closing"], ["8", "markets, from San Francisco to Dubai"], ["100%", "confidential"]],
     lookSub: "You define the kind of partner. We find them and open the conversation.",
   },
 };
@@ -144,9 +144,9 @@ export default function ScoutingPage() {
           <NetworkBackground />
           <div className="pointer-events-none absolute -left-40 top-20 h-[28rem] w-[28rem] rounded-full bg-boticPurple/30 blur-3xl" />
           <div className="pointer-events-none absolute -right-32 bottom-0 h-[26rem] w-[26rem] rounded-full bg-[#EDDB90]/10 blur-3xl" />
-          <div className="relative container mx-auto grid items-center gap-12 px-4 py-20 md:py-28 lg:grid-cols-2">
+          <div className="relative container mx-auto px-4 pb-10 pt-20 md:pt-28">
             <div>
-              <h1 className="text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl xl:text-7xl">
+              <h1 className="mx-auto max-w-4xl text-center text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl xl:text-7xl">
                 {[c.h1a, c.h1b].map((line, i) => (
                   <motion.span key={line} className="block" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.7, delay: 0.15 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}>
@@ -154,14 +154,14 @@ export default function ScoutingPage() {
                   </motion.span>
                 ))}
               </h1>
-              <motion.a href="#contacto" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.65 }}
+              <div className="text-center"><motion.a href="#contacto" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.65 }}
                 className="group mt-10 inline-flex items-center gap-2 rounded-full bg-boticPurple px-7 py-3.5 font-semibold text-white shadow-lg shadow-boticPurple/30 transition hover:bg-[#5562ff]">
                 {c.cta} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-              </motion.a>
+              </motion.a></div>
             </div>
 
             <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 0.3 }}
-              className="relative">
+              className="relative mx-auto mt-12 max-w-6xl">
               <EuropeMap className="w-full drop-shadow-[0_0_40px_rgba(66,81,240,0.25)]" />
             </motion.div>
           </div>
@@ -278,10 +278,10 @@ export default function ScoutingPage() {
 
         {/* MERCADOS */}
         <section className="bg-slate-50 py-20 md:py-28">
-          <div className="container mx-auto grid items-center gap-12 px-4 lg:grid-cols-2">
+          <div className="container mx-auto px-4 text-center">
             <div>
               <motion.h2 {...fadeUp} transition={{ duration: 0.5 }} className={TITLE}>{c.marketsTitle}</motion.h2>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-wrap justify-center gap-3">
                 {c.markets.map((m, i) => (
                   <motion.span key={m} initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
                     transition={{ duration: 0.35, delay: i * 0.06 }}
@@ -291,7 +291,7 @@ export default function ScoutingPage() {
                 ))}
               </div>
             </div>
-            <motion.div {...fadeUp} transition={{ duration: 0.7 }}>
+            <motion.div {...fadeUp} transition={{ duration: 0.7 }} className="mx-auto mt-12 max-w-6xl">
               <EuropeMap dark={false} className="w-full" />
             </motion.div>
           </div>
