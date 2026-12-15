@@ -143,7 +143,7 @@ export default function ScoutingPage() {
               {[c.h1a, c.h1b].map((line, i) => (
                 <motion.span key={line} className="block" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, delay: 0.15 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}>
-                  {i === 1 ? <span className="text-[#9AA4FF]">{line}</span> : line}
+                  {i === 1 ? <span className="text-[#9AA4FF]">{line}</span> : line}{i === 0 ? " " : null}
                 </motion.span>
               ))}
             </h1>
