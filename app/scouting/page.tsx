@@ -91,7 +91,6 @@ const copy = {
 const lookIcons = [Banknote, Building2, Cpu, Handshake, Truck, Users];
 const whyIcons = [Lock, Radar, UserCheck];
 const stepIcons = [Target, Search, PhoneCall, FileText, HeartHandshake];
-const floatIcons = [Search, PhoneCall, CalendarCheck];
 
 const fadeUp = {
   initial: { opacity: 0, y: 28 },
@@ -147,11 +146,7 @@ export default function ScoutingPage() {
           <div className="pointer-events-none absolute -right-32 bottom-0 h-[26rem] w-[26rem] rounded-full bg-[#EDDB90]/10 blur-3xl" />
           <div className="relative container mx-auto grid items-center gap-12 px-4 py-20 md:py-28 lg:grid-cols-2">
             <div>
-              <motion.span initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-sm font-medium text-[#EDDB90]">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#EDDB90]" /> {c.tag}
-              </motion.span>
-              <h1 className="mt-6 text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl xl:text-7xl">
+              <h1 className="text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl xl:text-7xl">
                 {[c.h1a, c.h1b].map((line, i) => (
                   <motion.span key={line} className="block" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.7, delay: 0.15 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}>
@@ -159,10 +154,6 @@ export default function ScoutingPage() {
                   </motion.span>
                 ))}
               </h1>
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.5 }}
-                className="mt-6 max-w-xl text-lg leading-relaxed text-gray-300">
-                {c.sub}
-              </motion.p>
               <motion.a href="#contacto" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.65 }}
                 className="group mt-10 inline-flex items-center gap-2 rounded-full bg-boticPurple px-7 py-3.5 font-semibold text-white shadow-lg shadow-boticPurple/30 transition hover:bg-[#5562ff]">
                 {c.cta} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
@@ -172,18 +163,6 @@ export default function ScoutingPage() {
             <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 0.3 }}
               className="relative">
               <EuropeMap className="w-full drop-shadow-[0_0_40px_rgba(66,81,240,0.25)]" />
-              {c.floating.map((f, i) => {
-                const Icon = floatIcons[i];
-                const pos = ["left-0 top-[8%]", "right-0 top-[38%]", "left-[12%] bottom-[4%]"][i];
-                return (
-                  <motion.div key={f} className={`absolute ${pos} hidden sm:flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 shadow-xl backdrop-blur-md`}
-                    initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: [0, -8, 0] }}
-                    transition={{ opacity: { duration: 0.5, delay: 1.4 + i * 0.3 }, y: { duration: 5 + i, repeat: Infinity, ease: "easeInOut", delay: 1.4 + i * 0.3 } }}>
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EDDB90] text-[#1A1A2E]"><Icon className="h-4 w-4" /></span>
-                    <span className="text-sm font-semibold">{f}</span>
-                  </motion.div>
-                );
-              })}
             </motion.div>
           </div>
 
@@ -284,8 +263,7 @@ export default function ScoutingPage() {
               </div>
               <div className="relative p-8 md:p-12">
                 <Quote className="h-10 w-10 text-[#EDDB90]" aria-hidden />
-                <p className="mt-2 text-sm font-medium uppercase tracking-widest text-[#EDDB90]">{c.caseTag}</p>
-                <blockquote className="mt-5 text-xl font-medium leading-relaxed md:text-2xl">“{c.quote}”</blockquote>
+                <blockquote className="mt-4 text-xl font-medium leading-relaxed md:text-2xl">“{c.quote}”</blockquote>
                 <figcaption className="mt-8">
                   <div className="font-semibold">Manu Nair</div>
                   <div className="text-sm text-gray-300">{c.role}</div>
