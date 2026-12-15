@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Scouting estratégico | Botic Partners",
+  title: "Scouting estratégico: socios, inversores y compradores en Europa",
+  alternates: { canonical: "/scouting" },
   description:
     "Conectamos tu empresa con inversores, compradores, socios tecnológicos y alianzas en Europa. Un programa confidencial, a medida y acelerado con IA.",
 }
