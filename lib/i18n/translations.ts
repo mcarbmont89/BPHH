@@ -51,7 +51,7 @@ export const translations = {
     },
     home: {
       hero: {
-        title: "Your headhunting partner",
+        title: "Your trusted headhunter",
         lastMatch: "Last Matches",
         jobTitle: "Senior Backend Engineer",
         jobDescription: "A leading fintech company is looking for a skilled engineer to build and scale their core infrastructure.",
@@ -997,7 +997,7 @@ export const translations = {
     },
     home: {
       hero: {
-        title: "Somos tu partner en headhunting",
+        title: "Tu headhunter de confianza",
         lastMatch: "Últimos matches",
         jobTitle: "Ingeniero de backend senior",
         jobDescription: "Una empresa líder en fintech busca un ingeniero calificado para construir y escalar su infraestructura central.",
