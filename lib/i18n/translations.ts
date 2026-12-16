@@ -226,15 +226,15 @@ export const translations = {
     coreServices: {
       title: "At Botic Partners, we drive company growth by combining talent, technology, and strategic vision.\nWe do this through specialized headhunting, AI process automation, and support for growth and international expansion.",
       permanentStaff: {
-        title: "Permanent Staff Headhunting",
-        description: "Specialised search and selection of the best talent, without the bullshit and on time. Few profiles, deeply assessed, ready to interview.",
+        title: "Headhunting",
+        description: "Specialised search and selection of the best talent, straight to the point and on time. Few profiles, deeply assessed, ready to interview.",
       },
       freelanceTalent: {
-        title: "AI Process Automation",
+        title: "AI deployment",
         description: "We train companies in AI and teach how to create agents that work 24/7 and how to automate processes with n8n and Claude from scratch with personalised guidance.",
       },
       maServices: {
-        title: "Strategic Company Scouting",
+        title: "Revenue growth",
         description: "Strategic support for growth, expansion and corporate operations: investors, buyers and partners around your business.",
       },
       whatWeDo: "What We Do",
@@ -1179,14 +1179,14 @@ export const translations = {
       title: "En Botic Partners impulsamos el crecimiento de las empresas combinando talento, tecnología y visión estratégica.\nLo hacemos a través de headhunting especializado, automatización de procesos con IA y apoyo en crecimiento y expansión internacional.",
       permanentStaff: {
         title: "Headhunting",
-        description: "Búsqueda y selección especializada del mejor talento, sin bullshit y a tiempo. Pocos perfiles, muy bien evaluados y listos para entrevistar.",
+        description: "Búsqueda y selección especializada del mejor talento, sin rodeos y a tiempo. Pocos perfiles, muy bien evaluados y listos para entrevistar.",
       },
       freelanceTalent: {
-        title: "Automatización de procesos con IA",
+        title: "AI deployment",
         description: "Formamos a empresas en IA y enseñamos cómo crear agentes que trabajen 24/7 y cómo automatizar procesos con n8n y Claude desde cero y con asesoramiento personalizado.",
       },
       maServices: {
-        title: "Scouting estratégico de empresas",
+        title: "Revenue growth",
         description: "Apoyo estratégico en crecimiento, expansión y operaciones corporativas: inversores, compradores y socios en torno a tu negocio.",
       },
       whatWeDo: "Qué Hacemos",
