@@ -227,7 +227,7 @@ export const translations = {
       title: "At Botic Partners, we drive company growth by combining talent, technology, and strategic vision.\nWe do this through specialized headhunting, AI process automation, and support for growth and international expansion.",
       permanentStaff: {
         title: "Headhunting",
-        description: "Specialised search and selection of the best talent, without the bullshit and on time. Few profiles, deeply assessed, ready to interview.",
+        description: "Specialised search and selection of the best talent, straight to the point and on time. Few profiles, deeply assessed, ready to interview.",
       },
       freelanceTalent: {
         title: "AI deployment",
@@ -1179,7 +1179,7 @@ export const translations = {
       title: "En Botic Partners impulsamos el crecimiento de las empresas combinando talento, tecnología y visión estratégica.\nLo hacemos a través de headhunting especializado, automatización de procesos con IA y apoyo en crecimiento y expansión internacional.",
       permanentStaff: {
         title: "Headhunting",
-        description: "Búsqueda y selección especializada del mejor talento, sin bullshit y a tiempo. Pocos perfiles, muy bien evaluados y listos para entrevistar.",
+        description: "Búsqueda y selección especializada del mejor talento, sin rodeos y a tiempo. Pocos perfiles, muy bien evaluados y listos para entrevistar.",
       },
       freelanceTalent: {
         title: "AI deployment",
