@@ -76,7 +76,7 @@ export default function Hero() {
   const { t, language } = useLanguage()
   const en = language === "en"
   const words = t("home.hero.title").split(" ")
-  const cut = Math.max(1, words.length - 2)
+  const cut = Math.max(1, words.length - (en ? 1 : 2))
   const lines = [words.slice(0, cut).join(" "), words.slice(cut).join(" ")]
   const sub = en
     ? "Europe, the UAE and the United States. Five candidates in five days."
