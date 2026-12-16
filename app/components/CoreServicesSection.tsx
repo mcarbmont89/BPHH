@@ -50,14 +50,10 @@ export default function CoreServicesSection() {
         </motion.div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {services.map((service, index) => {
-            const Icon = service.icon;
             return (
               <motion.div key={index} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: index * 0.12 }}>
               <Card className="group flex h-full flex-col bg-white text-gray-900 border-gray-200/80 min-h-[320px] rounded-3xl shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-boticPurple/40">
                 <CardHeader className="pb-4 pt-8 px-8">
-                  <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-boticPurple/10 text-boticPurple transition group-hover:bg-boticPurple group-hover:text-white">
-                    <Icon className="h-6 w-6" />
-                  </div>
                   <CardTitle className="text-2xl tracking-tight">{t(service.titleKey)}</CardTitle>
                 </CardHeader>
                 <CardContent className="flex-1 px-8">

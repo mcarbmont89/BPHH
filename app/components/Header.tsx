@@ -9,6 +9,24 @@ import { useState, useEffect } from "react";
 import { Menu } from "lucide-react";
 import { usePathname } from "next/navigation";
 
+function LangSwitch({ language, setLanguage, className = "" }: { language: string; setLanguage: (l: "en" | "es") => void; className?: string }) {
+  const opts = [
+    { code: "en" as const, flag: "gb", label: "English" },
+    { code: "es" as const, flag: "es", label: "Español" },
+  ];
+  return (
+    <div className={`items-center gap-1 rounded-full border border-white/20 bg-white/10 p-1 backdrop-blur ${className}`} role="group" aria-label="Language / Idioma">
+      {opts.map((o) => (
+        <button key={o.code} type="button" onClick={() => setLanguage(o.code)} aria-pressed={language === o.code} title={o.label} aria-label={o.label}
+          className={`flex h-7 w-7 items-center justify-center rounded-full transition ${language === o.code ? "bg-white ring-2 ring-boticPurple" : "opacity-60 hover:opacity-100"}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`https://flagcdn.com/${o.flag}.svg`} alt="" width={20} height={14} className="h-[14px] w-5 rounded-[2px] object-cover" />
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function Header() {
   const path = usePathname();
   const { language, setLanguage, t } = useLanguage();
@@ -115,9 +133,7 @@ export function Header() {
           ))}
         </nav>
         <div className={`flex items-center space-x-4 ${path.startsWith("/blog/") ? "w-full justify-end md:w-auto md:justify-start" : ""}`}>
-          <button className={`relative hidden md:inline-flex items-center justify-center flex-shrink-0 h-6 w-11 border-2 border-transparent rounded-full cursor-pointer transition-colors ease-in-out duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary bg-primary text-white`} onClick={() => setLanguage(language === "en" ? "es" : "en")}>
-            <span className="absolute inset-0 flex items-center justify-center w-full text-xs font-semibold">{language === "en" ? "ES" : "EN"}</span>
-          </button>
+          <LangSwitch language={language} setLanguage={setLanguage} className="hidden md:flex" />
           <Button
             // variant={`${isScrolled && path !== "/" ? "default" : "secondary"}`}
             variant="default"
@@ -141,9 +157,7 @@ export function Header() {
             ))}
           </nav>
           <div className="mt-4 flex justify-between items-center">
-            <button className={`relative flex-shrink-0 h-6 w-11 border-2 border-transparent rounded-full cursor-pointer transition-colors ease-in-out duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary bg-primary text-white`} onClick={() => setLanguage(language === "en" ? "es" : "en")}>
-              <span className="pointer-events-none absolute inset-0 flex items-center justify-center w-full px-2 text-xs">{language === "en" ? "ES" : "EN"}</span>
-            </button>
+            <LangSwitch language={language} setLanguage={setLanguage} className="flex border-gray-200 bg-gray-100" />
             <Button variant="default" size="sm" onClick={handleContact}>
               {t("nav.contact")}
             </Button>
