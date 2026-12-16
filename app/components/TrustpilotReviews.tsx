@@ -6,9 +6,7 @@ import Autoplay from "embla-carousel-autoplay"
 import Image from "next/image"
 import { useRef } from "react"
 
-const TRUSTPILOT_URL = "https://es.trustpilot.com/review/boticpartners.com"
 const RATING = 4.5
-const TOTAL_REVIEWS = 13
 
 type Review = {
   name: string
@@ -288,12 +286,7 @@ export default function TrustpilotReviews() {
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:gap-5">
           {/* Nota de Trustpilot */}
-          <a
-            href={TRUSTPILOT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex flex-col justify-between rounded-3xl bg-[#1A1A2E] p-7 text-white transition hover:-translate-y-0.5 sm:col-span-2 lg:col-span-4 lg:p-9"
-          >
+          <div className="flex flex-col justify-center rounded-3xl bg-[#1A1A2E] p-7 text-white sm:col-span-2 lg:col-span-4 lg:p-9">
             <div className="flex items-center gap-2 text-sm font-semibold text-white/80">
               <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d={STAR} fill="#00b67a" /></svg>
               Trustpilot
@@ -304,14 +297,8 @@ export default function TrustpilotReviews() {
                 <span className="text-lg text-white/60">/ 5</span>
               </div>
               <div className="mt-4"><Stars rating={RATING} size={26} /></div>
-              <p className="mt-3 text-sm text-white/70">
-                {en ? `${TOTAL_REVIEWS} verified reviews` : `${TOTAL_REVIEWS} reseñas verificadas`}
-              </p>
             </div>
-            <span className="mt-8 text-sm font-semibold text-[#00b67a] group-hover:underline">
-              {en ? "See all reviews →" : "Ver todas las reseñas →"}
-            </span>
-          </a>
+          </div>
 
           {/* Reseña destacada */}
           <figure className="flex flex-col justify-between rounded-3xl border border-gray-200 bg-gray-50 p-7 sm:col-span-2 lg:col-span-8 lg:p-10">
