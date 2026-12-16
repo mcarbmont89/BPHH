@@ -218,7 +218,8 @@ export default function ScoutingPage() {
                   <motion.article key={item}
                     initial={{ opacity: 0, y: 40, scale: 0.96 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, amount: 0.25 }}
                     transition={{ duration: 0.6, delay: (i % 3) * 0.12, ease: [0.22, 1, 0.36, 1] }}
-                    className="group relative aspect-[4/5] overflow-hidden rounded-3xl bg-[#1A1A2E] shadow-lg shadow-slate-900/10">
+                    style={{ aspectRatio: "4 / 5" }}
+                    className="group relative overflow-hidden rounded-3xl bg-[#1A1A2E] shadow-lg shadow-slate-900/10">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={unsplash(lookPhotos[i], 640)} srcSet={`${unsplash(lookPhotos[i], 480)} 480w, ${unsplash(lookPhotos[i], 800)} 800w`}
                       sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" alt="" loading="lazy"
