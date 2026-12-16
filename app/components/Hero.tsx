@@ -9,6 +9,7 @@ import Threads from "./backgrounds/Threads/Threads"
 import { cn } from "@/lib/utils"
 import { motion } from "framer-motion"
 import { ArrowRight, ArrowDown } from "lucide-react"
+import PresenceMap from "./PresenceMap"
 
 interface JobPosition {
   title: string
@@ -96,15 +97,31 @@ export default function Hero() {
         <Threads amplitude={0.2} className="w-full h-full object-cover -mt-4 md:mt-0" />
       </div>
       <div className="absolute inset-0 z-[1] bg-gradient-to-br from-[#1A1A2E]/95 via-black/75 to-[#4251f0]/35" />
-      <div className="relative z-10 container mx-auto px-4 grid md:grid-cols-2 gap-8 items-center pt-20">
+      <div className="relative z-10 container mx-auto px-4 grid md:grid-cols-2 gap-10 lg:gap-16 items-center pt-24">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="space-y-10 text-center md:text-left"
         >
-          <h1 className="text-6xl md:text-7xl lg:text-8xl font-bold leading-[0.98] tracking-tight" style={{ fontSize: "clamp(3.5rem, 7vw, 6rem)", lineHeight: 0.98, fontWeight: 700, letterSpacing: "-0.02em", margin: 0 }}>
-            {t("home.hero.title")}
+          <h1 className="font-bold tracking-tight" style={{ fontSize: "clamp(2.8rem, 5vw, 4.8rem)", lineHeight: 1, letterSpacing: "-0.03em", margin: 0 }}>
+            {(() => {
+              const words = t("home.hero.title").split(" ")
+              const cut = Math.max(1, words.length - 2)
+              return [words.slice(0, cut).join(" "), words.slice(cut).join(" ")].map((line, i) => (
+                <motion.span key={i} className="block whitespace-nowrap"
+                  initial={{ opacity: 0, y: 40, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  transition={{ duration: 0.8, delay: 0.15 + i * 0.2, ease: [0.22, 1, 0.36, 1] }}>
+                  {i === 1 ? (
+                    <span className="relative inline-block text-[#9AA4FF]">
+                      {line}
+                      <motion.span aria-hidden className="absolute -bottom-2 left-0 h-[6px] w-full origin-left rounded-full bg-gradient-to-r from-[#EDDB90] to-[#C9A84C]"
+                        initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.8, delay: 0.9, ease: "easeOut" }} />
+                    </span>
+                  ) : line}
+                </motion.span>
+              ))
+            })()}
           </h1>
           <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start pt-2">
             <a
@@ -121,84 +138,9 @@ export default function Hero() {
             </a>
           </div>
         </motion.div>
-        <div className="flex justify-center md:justify-end mb-8 md:mb-0">
-          <Card className="w-full max-w-md bg-white/[0.04] backdrop-blur-md text-white shadow-none border border-white/10 rounded-3xl">
-            <CardContent className="p-6 space-y-4">
-              <div className="flex items-center justify-between">
-                <Badge className="bg-primary/80 text-white px-3 py-1 rounded-full text-sm">
-                  {t("home.hero.lastMatch")}
-                </Badge>
-              </div>
-              <div className="relative h-24 overflow-hidden">
-                <div 
-                  className={cn(
-                    "transition-opacity duration-500 absolute inset-0",
-                    isVisible ? "opacity-100" : "opacity-0"
-                  )}
-                >
-                  <h3 className="text-2xl font-bold">{currentJob.title}</h3>
-                  <p className="text-sm text-gray-300 mt-2">{currentJob.description}</p>
-                </div>
-              </div>
-              <div className="grid grid-cols-3 gap-4 text-center pt-4">
-                <div>
-                  <div className="text-3xl font-bold text-white">
-                    <span className={cn(
-                      "transition-all duration-500 inline-block",
-                      isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
-                    )}>
-                      {currentJob.scores.general}%
-                    </span>
-                  </div>
-                  <div className="text-xs text-gray-300 uppercase tracking-wider">
-                    <span className={cn(
-                      "transition-all duration-500 delay-200 inline-block",
-                      isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
-                    )}>
-                      {t("home.hero.generalScore")}
-                    </span>
-                  </div>
-                </div>
-                <div>
-                  <div className="text-3xl font-bold text-white">
-                    <span className={cn(
-                      "transition-all duration-500 delay-100 inline-block",
-                      isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
-                    )}>
-                      {currentJob.scores.technical}%
-                    </span>
-                  </div>
-                  <div className="text-xs text-gray-300 uppercase tracking-wider">
-                  <span className={cn(
-                      "transition-all duration-500 delay-100 inline-block",
-                      isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
-                    )}>
-                    {t("home.hero.technicalSkills")}
-                  </span>
-                  </div>
-                </div>
-                <div>
-                  <div className="text-3xl font-bold text-white">
-                    <span className={cn(
-                      "transition-all duration-500 delay-200 inline-block",
-                      isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
-                    )}>
-                      {currentJob.scores.teamFit}%
-                    </span>
-                  </div>
-                  <div className="text-xs text-gray-300 uppercase tracking-wider">
-                    <span className={cn(
-                      "transition-all duration-500 delay-300 inline-block",
-                      isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
-                    )}>
-                      {t("home.hero.teamFit")}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+        <motion.div className="mb-8 md:mb-0" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 0.4 }}>
+          <PresenceMap />
+        </motion.div>
       </div>
       <EmailOptionsModal isOpen={isEmailModalOpen} onClose={() => setIsEmailModalOpen(false)} subject={emailSubject} />
     </section>

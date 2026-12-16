@@ -2,7 +2,6 @@
 
 import { Header } from "@/app/components/Header"
 import Hero from "./components/Hero"
-import PaisesPresencia from "./components/PaisesPresencia"
 import Footer from "./components/Footer"
 // import Chatbot from "./components/Chatbot"
 import Industries from "./components/Industries"
@@ -23,7 +22,6 @@ export default function Home() {
       <Header />
       <main className="pt-[64px] bg-[#1A1A2E]">
         <Hero />
-        <PaisesPresencia />
         <ClientesVideos />
         <TrustpilotReviews />
         <ClientLogos />
