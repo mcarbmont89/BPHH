@@ -186,24 +186,24 @@ export default function ScoutingPage() {
               </motion.a></div>
             </div>
 
+            <div className="mx-auto mt-12 grid max-w-7xl items-center gap-10 lg:grid-cols-[220px_1fr]">
+              <div className="grid grid-cols-3 gap-4 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-white/10">
+                {c.bandItems.map(([n, l], i) => (
+                  <motion.div key={l} initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.6, delay: 0.6 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
+                    className="border-l-2 border-[#EDDB90] pl-4 text-left lg:border-l-0 lg:py-6 lg:pl-0">
+                    <div className="text-3xl font-bold text-[#EDDB90] md:text-5xl">{n}</div>
+                    <div className="mt-1 text-sm leading-snug text-gray-300 md:text-base">{l}</div>
+                  </motion.div>
+                ))}
+              </div>
             <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 0.3 }}
-              className="relative mx-auto mt-12 max-w-6xl">
+              className="relative">
               <EuropeMap className="w-full drop-shadow-[0_0_40px_rgba(66,81,240,0.25)]" />
             </motion.div>
-          </div>
-
-          {/* banda de datos */}
-          <div className="relative border-t border-white/10 bg-white/[0.03]">
-            <div className="container mx-auto grid grid-cols-3 divide-x divide-white/10 px-4">
-              {c.bandItems.map(([n, l], i) => (
-                <motion.div key={l} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 + i * 0.12 }}
-                  className="px-2 py-6 text-center md:py-8">
-                  <div className="text-2xl font-bold text-[#EDDB90] md:text-4xl">{n}</div>
-                  <div className="mt-1 text-xs text-gray-400 md:text-sm">{l}</div>
-                </motion.div>
-              ))}
             </div>
           </div>
+
         </section>
 
         {/* QUÉ BUSCAMOS: bento */}
