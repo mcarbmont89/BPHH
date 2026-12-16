@@ -213,7 +213,6 @@ export default function ScoutingPage() {
             <motion.p {...fadeUp} transition={{ duration: 0.5, delay: 0.1 }} className="mx-auto mt-4 max-w-2xl text-center text-lg text-gray-600">{c.lookSub}</motion.p>
             <div className="mx-auto mt-14 grid max-w-6xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {c.look.map((item, i) => {
-                const Icon = lookIcons[i];
                 return (
                   <motion.article key={item}
                     initial={{ opacity: 0, y: 40, scale: 0.96 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, amount: 0.25 }}
@@ -226,9 +225,6 @@ export default function ScoutingPage() {
                       className="absolute inset-0 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-110" />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0d0f24] via-[#1A1A2E]/40 to-transparent transition duration-500 group-hover:via-[#1A1A2E]/60" />
                     <div className="absolute inset-0 bg-boticPurple/0 mix-blend-multiply transition duration-500 group-hover:bg-boticPurple/20" />
-                    <span className="absolute left-5 top-5 flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15 text-white ring-1 ring-white/30 backdrop-blur-md transition duration-300 group-hover:bg-[#EDDB90] group-hover:text-[#1A1A2E]">
-                      <Icon className="h-5 w-5" />
-                    </span>
                     <div className="absolute inset-x-0 bottom-0 p-6 text-white">
                       <h3 className="text-2xl font-bold">{item}</h3>
                       <p className="mt-2 max-h-24 text-sm leading-relaxed text-gray-200 transition-all duration-500 lg:max-h-0 lg:translate-y-2 lg:opacity-0 lg:group-hover:max-h-24 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
