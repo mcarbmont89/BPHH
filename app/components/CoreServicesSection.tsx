@@ -32,7 +32,7 @@ const services = [
     icon: Network,
     titleKey: "coreServices.maServices.title",
     descKey: "coreServices.maServices.description",
-    link: "https://acquisition.boticpartners.com/",
+    link: "/scouting",
     external: false,
   },
 ];

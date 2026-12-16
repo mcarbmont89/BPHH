@@ -94,7 +94,7 @@ export default function PartnershipsSection() {
 
             <div className="pt-4">
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <a href="https://acquisition.boticpartners.com/" target="_blank" rel="noopener noreferrer" className="inline-block">
+                <a href="/scouting" className="inline-block">
                   <Button className="bg-boticPurple hover:bg-boticPurple/90 text-white px-8 py-6 rounded-md flex items-center">
                     {t("services.ctaText")}
                     <ArrowRight className="ml-2 h-4 w-4" />
