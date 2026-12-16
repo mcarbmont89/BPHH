@@ -24,6 +24,14 @@ const copy = {
     cta: "Cuéntanos qué buscas",
     lookTitle: "Qué buscamos para ti",
     look: ["Inversores", "Compradores", "Socios tecnológicos", "Alianzas estratégicas", "Proveedores", "Clientes"],
+    lookDesc: [
+      "Capital y socios financieros para tu siguiente fase.",
+      "Empresas interesadas en adquirir o integrar tu negocio.",
+      "Tecnología y equipos que aceleran tu producto.",
+      "Acuerdos que abren nuevos mercados y canales.",
+      "Una cadena de suministro fiable para crecer.",
+      "Las empresas que necesitan lo que haces.",
+    ],
     howTitle: "Cómo trabajamos",
     steps: [
       ["Definimos el objetivo", "Fijamos las prioridades estratégicas, tecnológicas y de negocio que debe cumplir cada socio."],
@@ -59,6 +67,14 @@ const copy = {
     cta: "Tell us what you need",
     lookTitle: "What we find for you",
     look: ["Investors", "Buyers", "Technology partners", "Strategic alliances", "Suppliers", "Clients"],
+    lookDesc: [
+      "Capital and financial partners for your next stage.",
+      "Companies interested in acquiring or integrating your business.",
+      "Technology and teams that accelerate your product.",
+      "Agreements that open new markets and channels.",
+      "A reliable supply chain to grow.",
+      "The companies that need what you do.",
+    ],
     howTitle: "How we work",
     steps: [
       ["Define the objective", "We set the strategic, technological and business priorities every partner must meet."],
@@ -89,6 +105,16 @@ const copy = {
 };
 
 const lookIcons = [Banknote, Building2, Cpu, Handshake, Truck, Users];
+// Fotos de Unsplash (licencia libre para uso comercial)
+const lookPhotos = [
+  "photo-1542744173-8e7e53415bb0",
+  "photo-1758519288905-38b7b00c1023",
+  "photo-1581091226033-d5c48150dbaa",
+  "photo-1521791136064-7986c2920216",
+  "photo-1586528116022-aeda1613c63d",
+  "photo-1600880292203-757bb62b4baf",
+];
+const unsplash = (id: string, w: number) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&h=${Math.round(w * 1.2)}&q=75`;
 const whyIcons = [Lock, Radar, UserCheck];
 const stepIcons = [Target, Search, PhoneCall, FileText, HeartHandshake];
 
@@ -185,30 +211,31 @@ export default function ScoutingPage() {
           <div className="container mx-auto px-4">
             <motion.h2 {...fadeUp} transition={{ duration: 0.5 }} className={`text-center ${TITLE}`}>{c.lookTitle}</motion.h2>
             <motion.p {...fadeUp} transition={{ duration: 0.5, delay: 0.1 }} className="mx-auto mt-4 max-w-2xl text-center text-lg text-gray-600">{c.lookSub}</motion.p>
-            <div className="mx-auto mt-14 grid max-w-6xl auto-rows-[180px] grid-cols-2 gap-4 md:grid-cols-4">
+            <div className="mx-auto mt-14 grid max-w-6xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {c.look.map((item, i) => {
                 const Icon = lookIcons[i];
-                const big = i < 2;
                 return (
-                  <motion.div key={item} {...fadeUp} transition={{ duration: 0.5, delay: i * 0.07 }}
-                    className={`group relative overflow-hidden rounded-3xl p-6 transition duration-300 hover:-translate-y-1 ${
-                      big ? "col-span-2 row-span-1 bg-[#1A1A2E] text-white md:row-span-2" : "border border-slate-200 bg-gradient-to-br from-slate-50 to-white"
-                    }`}>
-                    {big && (
-                      <>
-                        <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-boticPurple/40 blur-3xl transition duration-500 group-hover:bg-boticPurple/60" />
-                        <div className="pointer-events-none absolute inset-0 opacity-30 [background-image:radial-gradient(rgba(154,164,255,0.5)_1px,transparent_1px)] [background-size:18px_18px]" />
-                      </>
-                    )}
-                    <div className="relative flex h-full flex-col justify-between">
-                      <span className={`flex items-center justify-center rounded-2xl transition duration-300 group-hover:scale-110 ${
-                        big ? "h-16 w-16 bg-[#EDDB90] text-[#1A1A2E]" : "h-12 w-12 bg-boticPurple/10 text-boticPurple group-hover:bg-boticPurple group-hover:text-white"
-                      }`}>
-                        <Icon className={big ? "h-8 w-8" : "h-6 w-6"} />
-                      </span>
-                      <span className={`font-bold ${big ? "text-3xl md:text-4xl" : "text-xl text-gray-900"}`}>{item}</span>
+                  <motion.article key={item}
+                    initial={{ opacity: 0, y: 40, scale: 0.96 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: 0.6, delay: (i % 3) * 0.12, ease: [0.22, 1, 0.36, 1] }}
+                    className="group relative aspect-[4/5] overflow-hidden rounded-3xl bg-[#1A1A2E] shadow-lg shadow-slate-900/10">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={unsplash(lookPhotos[i], 640)} srcSet={`${unsplash(lookPhotos[i], 480)} 480w, ${unsplash(lookPhotos[i], 800)} 800w`}
+                      sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" alt="" loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-110" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0d0f24] via-[#1A1A2E]/40 to-transparent transition duration-500 group-hover:via-[#1A1A2E]/60" />
+                    <div className="absolute inset-0 bg-boticPurple/0 mix-blend-multiply transition duration-500 group-hover:bg-boticPurple/20" />
+                    <span className="absolute left-5 top-5 flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15 text-white ring-1 ring-white/30 backdrop-blur-md transition duration-300 group-hover:bg-[#EDDB90] group-hover:text-[#1A1A2E]">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+                      <h3 className="text-2xl font-bold">{item}</h3>
+                      <p className="mt-2 max-h-24 text-sm leading-relaxed text-gray-200 transition-all duration-500 lg:max-h-0 lg:translate-y-2 lg:opacity-0 lg:group-hover:max-h-24 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
+                        {c.lookDesc[i]}
+                      </p>
+                      <span className="mt-4 block h-0.5 w-10 bg-[#EDDB90] transition-all duration-500 group-hover:w-24" />
                     </div>
-                  </motion.div>
+                  </motion.article>
                 );
               })}
             </div>
