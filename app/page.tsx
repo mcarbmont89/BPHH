@@ -5,13 +5,10 @@ import Hero from "./components/Hero"
 import Footer from "./components/Footer"
 // import Chatbot from "./components/Chatbot"
 import Industries from "./components/Industries"
-import PartnershipsSection from "./components/PartnershipsSection"
-import PartnershipsVideo from "./components/PartnershipsVideo"
 import ContactForm from "./components/ContactForm"
 import CoreServicesSection from "./components/CoreServicesSection"
 import RecruitmentTimeline from "./components/RecruitmentTimeline"
 import AboutUs from "./components/AboutUs"
-import TalentDemoBanner from "./components/banerTalent"
 import TrustpilotReviews from "./components/TrustpilotReviews"
 import ClientesVideos from "./components/ClientesVideos"
 import ClientLogos from "./components/ClientLogos"
@@ -27,7 +24,6 @@ export default function Home() {
         <ClientLogos />
         <section id="services" className="scroll-mt-20">
           <CoreServicesSection />
-          <TalentDemoBanner />
         </section>
         <section id="process" className="scroll-mt-20">
           <RecruitmentTimeline />
@@ -35,8 +31,6 @@ export default function Home() {
           <section id="industries" className="scroll-mt-20">
           <Industries />
         </section>
-<PartnershipsSection />
-        <PartnershipsVideo />
         <AboutUs/>
         <ContactForm />
       </main>                                                                                                        
