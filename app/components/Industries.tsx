@@ -1,187 +1,107 @@
 "use client";
 
 import { useLanguage } from "@/lib/i18n/LanguageContext";
-import { motion, useAnimation, AnimatePresence, useInView } from "framer-motion";
-import { Card, CardContent } from "@/components/ui/card";
-import { useState, useRef, useEffect } from "react";
-import { EmailOptionsModal } from "./EmailOptionsModal";
+import { useState } from "react";
+import { ArrowRight } from "lucide-react";
+
+const img = (id: string, w: number) =>
+  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&h=${Math.round(w * 1.5)}&q=75`;
 
 const industries = [
-  {
-    titleKey: "industries.software.title",
-    descriptionKey: "industries.software.description",
-    image: "/images/software.png",
-    color: "from-blue-400 to-blue-600",
-    bgColor: "bg-blue-50",
-    borderColor: "border-blue-200",
-    iconColor: "text-blue-500",
-    stats: { placements: 10, companies: 4, retention: 90 },
-    technologies: ["AI/ML", "Cloud", "DevOps", "Mobile", "Web"],
-  },
-  {
-    titleKey: "industries.hardware.title",
-    descriptionKey: "industries.hardware.description",
-    image: "/images/hardware.png",
-    color: "from-purple-400 to-purple-600",
-    bgColor: "bg-purple-50",
-    borderColor: "border-purple-200",
-    iconColor: "text-purple-500",
-    stats: { placements: 8, companies: 3, retention: 91 },
-    technologies: ["Digital Marketing", "SEO", "CRM", "Automation", "Social Media"],
-  },
-  {
-    titleKey: "industries.construction.title",
-    descriptionKey: "industries.construction.description",
-    image: "/images/construction.jpg",
-    color: "from-orange-400 to-orange-600",
-    bgColor: "bg-orange-50",
-    borderColor: "border-orange-200",
-    iconColor: "text-orange-500",
-    stats: { placements: 15, companies: 10, retention: 94 },
-    technologies: ["BIM", "PropTech", "Smart Buildings", "Sustainability", "Project Management"],
-  },
-  {
-    titleKey: "industries.logistics.title",
-    descriptionKey: "industries.logistics.description",
-    image: "/images/logistics.jpg",
-    color: "from-green-400 to-green-600",
-    bgColor: "bg-green-50",
-    borderColor: "border-green-200",
-    iconColor: "text-green-500",
-    stats: { placements: 13, companies: 5, retention: 90 },
-    technologies: ["Supply Chain", "Fleet Management", "Warehouse Automation", "Last-Mile", "Blockchain"],
-  },
+  { titleKey: "industries.software.title", descriptionKey: "industries.software.description", photo: "photo-1677442135703-1787eea5ce01", slug: "Software" },
+  { titleKey: "industries.hardware.title", descriptionKey: "industries.hardware.description", photo: "photo-1460925895917-afdab827c52f", slug: "Hardware" },
+  { titleKey: "industries.construction.title", descriptionKey: "industries.construction.description", photo: "photo-1541888946425-d81bb19240f5", slug: "Construction" },
+  { titleKey: "industries.logistics.title", descriptionKey: "industries.logistics.description", photo: "photo-1584169417032-d34e8d805e8b", slug: "Energy" },
 ];
 
-const particlePoints = Array.from({ length: 30 }, () => ({
-  x: Math.random() * 1200,
-  y: Math.random() * 600,
-  size: Math.random() * 4 + 2,
-  speed: Math.random() * 3 + 2,
-}));
+// Abanico tipo libro: cada tarjeta ligeramente girada y montada sobre la anterior
+const fan = [
+  { rotate: -7, y: 18 },
+  { rotate: -2.5, y: 4 },
+  { rotate: 2.5, y: 4 },
+  { rotate: 7, y: 18 },
+];
 
 export default function Industries() {
   const { t } = useLanguage();
-  const [hoveredIndustry, setHoveredIndustry] = useState<number | null>(null);
-  const [isAutoScrollEnabled, setIsAutoScrollEnabled] = useState(true);
-  const [isEmailModalOpen, setIsEmailModalOpen] = useState(false);
-  const [emailSubject, setEmailSubject] = useState("");
-
-  const sectionRef = useRef(null);
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const positionRef = useRef(0);
-  const isInView = useInView(sectionRef, { once: true, amount: 0.3 });
-
-  const duplicatedIndustries = [...industries, ...industries, ...industries]; // Triple para evitar huecos en drag
-
-  // --- Lógica de Auto-Scroll ---
-  useEffect(() => {
-    const track = scrollRef.current;
-    if (!track) return;
-
-    let animationFrame: number;
-    let lastTime: number | null = null;
-    const speed = 40; 
-    const totalWidth = track.scrollWidth / 3;
-
-    const animate = (time: number) => {
-      if (!isAutoScrollEnabled) {
-        lastTime = null;
-        animationFrame = requestAnimationFrame(animate);
-        return;
-      }
-
-      if (lastTime !== null) {
-        const delta = (time - lastTime) / 1000;
-        positionRef.current = (positionRef.current + speed * delta) % totalWidth;
-        track.style.transform = `translateX(-${positionRef.current}px)`;
-      }
-
-      lastTime = time;
-      animationFrame = requestAnimationFrame(animate);
-    };
-
-    animationFrame = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(animationFrame);
-  }, [isAutoScrollEnabled]);
-
-  const handleIndustryExplore = (index: number) => {
-    const industryNames = ["Software", "Hardware", "Construction", "Energy"];
-    const industryName = industryNames[index % industries.length];
-    window.location.href = `/careers?industry=${industryName}`;
-  };
+  const [active, setActive] = useState<number | null>(null);
 
   return (
-    <section id="industries" className="py-20 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden" ref={sectionRef}>
-      {/* Fondo de Partículas */}
-      <div className="absolute inset-0 pointer-events-none">
-        {particlePoints.map((point, index) => (
-          <motion.div
-            key={index}
-            className="absolute rounded-full bg-primary/10"
-            animate={{
-              x: [point.x, point.x + 50],
-              y: [point.y, point.y + 50],
-              opacity: [0, 0.4, 0],
-            }}
-            transition={{ duration: point.speed * 5, repeat: Infinity, repeatType: "reverse" }}
-            style={{ width: point.size, height: point.size }}
-          />
-        ))}
-      </div>
-
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-gray-900">
-            {t("industries.title")}
-          </h2>
-          
+    <section id="industries" className="py-20 bg-white relative overflow-hidden">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-14">
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-gray-900">{t("industries.title")}</h2>
         </div>
 
-        {/* Carrusel unificado (móvil y escritorio) */}
-        <div className="relative group/carousel">
-          <div className="overflow-hidden touch-pan-y select-none px-4">
-            <motion.div
-              ref={scrollRef}
-              drag="x"
-              dragConstraints={{ left: -3000, right: 0 }}
-              onDragStart={() => setIsAutoScrollEnabled(false)}
-              onDragEnd={() => setTimeout(() => setIsAutoScrollEnabled(true), 5000)}
-              className="flex will-change-transform cursor-grab active:cursor-grabbing snap-x snap-mandatory"
+        {/* Escritorio: tarjetas superpuestas en abanico */}
+        <div className="hidden md:flex justify-center items-start pb-10 pt-4" onMouseLeave={() => setActive(null)}>
+          {industries.map((ind, i) => {
+            const isActive = active === i;
+            const spread = active === null ? 0 : i < active ? -28 : i > active ? 28 : 0;
+            return (
+              <a
+                key={ind.slug}
+                href={`/careers?industry=${ind.slug}`}
+                onMouseEnter={() => setActive(i)}
+                onFocus={() => setActive(i)}
+                className="group relative block shrink-0 overflow-hidden rounded-[28px] shadow-2xl ring-1 ring-black/10 transition-all duration-500 ease-out"
+                style={{
+                  width: 300,
+                  height: 460,
+                  marginLeft: i === 0 ? 0 : -70,
+                  zIndex: isActive ? 50 : 10 + i,
+                  transform: isActive
+                    ? "translateY(-18px) rotate(0deg) scale(1.05)"
+                    : `translateX(${spread}px) translateY(${fan[i].y}px) rotate(${fan[i].rotate}deg)`,
+                  transformOrigin: "bottom center",
+                }}
+              >
+                <Card ind={ind} t={t} />
+              </a>
+            );
+          })}
+        </div>
+
+        {/* Móvil: tarjetas verticales deslizables */}
+        <div className="md:hidden -mx-4 px-4 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4">
+          {industries.map((ind) => (
+            <a
+              key={ind.slug}
+              href={`/careers?industry=${ind.slug}`}
+              className="relative block shrink-0 snap-center overflow-hidden rounded-[28px] shadow-xl"
+              style={{ width: "78vw", height: 440 }}
             >
-              {duplicatedIndustries.map((industry, index) => {
-                const isHovered = hoveredIndustry === index;
-                return (
-                  <div
-                    key={index}
-                    className="w-[85vw] sm:w-[400px] md:w-[320px] flex-shrink-0 px-2 pb-8 snap-center"
-                    onMouseEnter={() => { setHoveredIndustry(index); setIsAutoScrollEnabled(false); }}
-                    onMouseLeave={() => { setHoveredIndustry(null); setIsAutoScrollEnabled(true); }}
-                  >
-                    <Card className={`h-full overflow-hidden rounded-3xl transition-all duration-300 border-2 ${isHovered ? `shadow-xl -translate-y-1 ${industry.borderColor}` : 'border-transparent shadow-md'}`}>
-                      <CardContent className={`${industry.bgColor} p-6 md:p-8 h-full flex flex-col`}>
-                        <div className="flex flex-col items-center text-center h-full">
-                          <h3 className="text-2xl md:text-xl font-bold mb-3 mt-2">{t(industry.titleKey)}</h3>
-                          <p className="text-gray-600 text-base md:text-sm mb-6">{t(industry.descriptionKey)}</p>
-                          <div className="flex-grow" />
-                          <button
-                            onClick={(e) => { e.stopPropagation(); handleIndustryExplore(index); }}
-                            className={`w-full py-4 md:py-3 rounded-xl text-base md:text-sm font-bold text-white bg-gradient-to-r ${industry.color} shadow-lg hover:scale-[1.02] transition-transform`}
-                          >
-                            {t("industries.exploreOpportunities")}
-                          </button>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </div>
-                );
-              })}
-            </motion.div>
-          </div>
+              <Card ind={ind} t={t} />
+            </a>
+          ))}
         </div>
       </div>
-      <EmailOptionsModal isOpen={isEmailModalOpen} onClose={() => setIsEmailModalOpen(false)} subject={emailSubject} />
     </section>
   );
 }
 
+function Card({ ind, t }: { ind: (typeof industries)[number]; t: (k: string) => string }) {
+  return (
+    <>
+      <img
+        src={img(ind.photo, 600)}
+        srcSet={`${img(ind.photo, 400)} 400w, ${img(ind.photo, 700)} 700w`}
+        sizes="300px"
+        alt={t(ind.titleKey)}
+        loading="lazy"
+        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+      />
+      <div
+        className="absolute inset-0"
+        style={{ background: "linear-gradient(180deg, rgba(10,14,30,0.15) 0%, rgba(10,14,30,0.35) 40%, rgba(10,14,30,0.92) 100%)" }}
+      />
+      <div className="absolute inset-x-0 bottom-0 p-7 text-white">
+        <h3 className="text-2xl font-bold leading-tight mb-3">{t(ind.titleKey)}</h3>
+        <p className="text-sm leading-relaxed text-white/80 mb-6">{t(ind.descriptionKey)}</p>
+        <span className="inline-flex items-center gap-2 text-sm font-semibold border-b border-white/60 pb-1">
+          {t("industries.exploreOpportunities")} <ArrowRight className="h-4 w-4" />
+        </span>
+      </div>
+    </>
+  );
+}
