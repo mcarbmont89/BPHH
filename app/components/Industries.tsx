@@ -162,7 +162,7 @@ export default function Industries() {
                       <CardContent className={`${industry.bgColor} p-6 md:p-8 h-full flex flex-col`}>
                         <div className="flex flex-col items-center text-center h-full">
                           <h3 className="text-2xl md:text-xl font-bold mb-3 mt-2">{t(industry.titleKey)}</h3>
-                          <p className="text-gray-600 text-base md:text-sm mb-6 line-clamp-4">{t(industry.descriptionKey)}</p>
+                          <p className="text-gray-600 text-base md:text-sm mb-6">{t(industry.descriptionKey)}</p>
                           <div className="flex-grow" />
                           <button
                             onClick={(e) => { e.stopPropagation(); handleIndustryExplore(index); }}
