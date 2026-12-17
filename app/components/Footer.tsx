@@ -6,7 +6,7 @@ import { Linkedin } from "lucide-react"
 import { WhatsAppIcon, WHATSAPP_URL, PHONE, PHONE_LABEL } from "./LeadForm"
 
 // Pon aquí la URL de la página de empresa en LinkedIn para mostrar el icono
-const LINKEDIN_URL = ""
+const LINKEDIN_URL = "https://www.linkedin.com/company/boticpartners/"
 
 export default function Footer() {
   const { t } = useLanguage()
