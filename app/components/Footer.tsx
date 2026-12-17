@@ -2,7 +2,11 @@
 
 import Link from "next/link"
 import { useLanguage } from "@/lib/i18n/LanguageContext"
-import { Facebook, Linkedin, Twitter, Instagram } from "lucide-react"
+import { Linkedin } from "lucide-react"
+import { WhatsAppIcon, WHATSAPP_URL, PHONE, PHONE_LABEL } from "./LeadForm"
+
+// Pon aquí la URL de la página de empresa en LinkedIn para mostrar el icono
+const LINKEDIN_URL = ""
 
 export default function Footer() {
   const { t } = useLanguage()
@@ -14,18 +18,14 @@ export default function Footer() {
           <h3 className="text-xl font-bold text-white">{t("footer.title")}</h3>
           <p className="text-sm">{t("footer.description")}</p>
           <div className="flex space-x-4">
-            <Link href="#" className="text-gray-400 hover:text-white" aria-label="Facebook">
-              <Facebook size={20} />
-            </Link>
-            <Link href="#" className="text-gray-400 hover:text-white" aria-label="Twitter">
-              <Twitter size={20} />
-            </Link>
-            <Link href="#" className="text-gray-400 hover:text-white" aria-label="LinkedIn">
-              <Linkedin size={20} />
-            </Link>
-            <Link href="#" className="text-gray-400 hover:text-white" aria-label="Instagram">
-              <Instagram size={20} />
-            </Link>
+            {LINKEDIN_URL && (
+              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white" aria-label="LinkedIn">
+                <Linkedin size={20} />
+              </a>
+            )}
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white" aria-label="WhatsApp">
+              <WhatsAppIcon className="h-5 w-5" />
+            </a>
           </div>
         </div>
 
@@ -66,6 +66,12 @@ export default function Footer() {
             Email:{" "}
             <a href={`mailto:${t("footer.contactEmail")}`} className="hover:text-white">
               {t("footer.contactEmail")}
+            </a>
+          </p>
+          <p className="text-sm">
+            Tel:{" "}
+            <a href={`tel:${PHONE}`} className="hover:text-white">
+              {PHONE_LABEL}
             </a>
           </p>
         </div>

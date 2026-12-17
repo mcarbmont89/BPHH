@@ -12,6 +12,7 @@ import AboutUs from "./components/AboutUs"
 import TrustpilotReviews from "./components/TrustpilotReviews"
 import ClientesVideos from "./components/ClientesVideos"
 import ClientLogos from "./components/ClientLogos"
+import FloatingContact from "./components/FloatingContact"
 
 export default function Home() {
   return (
@@ -35,6 +36,7 @@ export default function Home() {
         <ContactForm />
       </main>                                                                                                        
       <Footer />
+      <FloatingContact />
       {/* <Chatbot /> */}
     </div>
   )

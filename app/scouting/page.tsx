@@ -1,5 +1,7 @@
 "use client";
 
+import LeadForm from "@/app/components/LeadForm";
+
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import {
@@ -326,11 +328,9 @@ export default function ScoutingPage() {
           <motion.div {...fadeUp} transition={{ duration: 0.6 }} className="container mx-auto max-w-3xl px-4 text-center">
             <h2 className="text-3xl font-bold tracking-tight md:text-5xl">{c.contactTitle}</h2>
             <p className="mt-4 text-lg text-gray-300">{c.contactSub}</p>
-            <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Scouting estratégico")}`}
-              className="group mt-10 inline-flex items-center gap-2 rounded-full bg-boticPurple px-8 py-4 font-semibold shadow-lg shadow-boticPurple/30 transition hover:bg-[#5562ff]">
-              <Mail className="h-5 w-5" /> {c.contactBtn} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-            </a>
-            <p className="mt-4 text-sm text-gray-400">{EMAIL}</p>
+            <div className="mt-10 rounded-3xl border border-white/10 bg-white/5 p-6 text-left md:p-8">
+              <LeadForm source="scouting" defaultInterest="scouting" dark />
+            </div>
           </motion.div>
         </section>
       </main>

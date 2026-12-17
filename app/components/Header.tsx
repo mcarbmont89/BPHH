@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { Menu } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { openContact } from "./LeadForm";
 
 function LangSwitch({ language, setLanguage, className = "" }: { language: string; setLanguage: (l: "en" | "es") => void; className?: string }) {
   const opts = [
@@ -90,7 +91,8 @@ export function Header() {
   ];
 
   const handleContact = () => {
-    window.open("https://outlook.office.com/bookwithme/user/5dc7b4ad41ef41dfa5e4f1053f4710b8@boticpartners.com/meetingtype/n6FtRriP-0afMrnBYzgN9w2?anonymous&ep=mlink", "_blank");
+    setIsMenuOpen(false);
+    openContact();
   };
 
   const renderNavItem = (item: any, isMobile = false) => {
