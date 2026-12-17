@@ -202,9 +202,8 @@ export default function LeadForm({ source, defaultInterest = "headhunting", dark
           <button
             type="submit"
             disabled={status === "sending"}
-            className={`inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 font-semibold transition disabled:opacity-60 ${
-              dark ? "bg-[#C9A961] text-[#0b0f1c] hover:bg-[#d8bb78]" : "bg-gray-900 text-white hover:bg-black"
-            }`}
+            className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 font-semibold transition hover:opacity-90 disabled:opacity-60"
+            style={dark ? { background: "#C9A961", color: "#0b0f1c" } : { background: "#0b0f1c", color: "#fff" }}
           >
             {status === "sending" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
             {status === "sending" ? T.sending : T.send}
