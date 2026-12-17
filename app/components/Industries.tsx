@@ -75,6 +75,8 @@ export default function Industries() {
             </a>
           ))}
         </div>
+
+        <ExecutiveSearch />
       </div>
     </section>
   );
@@ -103,5 +105,85 @@ function Card({ ind, t, padRight = false }: { ind: (typeof industries)[number]; 
         </span>
       </div>
     </>
+  );
+}
+
+const ROLES_ES = ["CEO", "CFO", "CTO", "COO", "CMO", "Director General", "Consejero"];
+const ROLES_EN = ["CEO", "CFO", "CTO", "COO", "CMO", "Managing Director", "Board Member"];
+
+function ExecutiveSearch() {
+  const { language } = useLanguage();
+  const es = language === "es";
+  const roles = es ? ROLES_ES : ROLES_EN;
+  const n = roles.length;
+  const all = [...roles, roles[0]];
+  let frames = "";
+  for (let i = 0; i < n; i++) {
+    frames += `${((i / n) * 100).toFixed(2)}%,${(((i + 0.8) / n) * 100).toFixed(2)}%{transform:translateY(-${(i * 1.4).toFixed(1)}em)}`;
+  }
+  frames += `100%{transform:translateY(-${(n * 1.4).toFixed(1)}em)}`;
+
+  return (
+    <div
+      className="mt-6 md:mt-2 mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-6"
+      style={{
+        maxWidth: 980,
+        padding: "26px 32px",
+        borderRadius: 24,
+        background: "linear-gradient(120deg,#0b0f1c,#1a1f2e)",
+        boxShadow: "0 20px 40px -15px rgba(0,0,0,.4)",
+      }}
+    >
+      <style>{`@keyframes exShine{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes exRoll{${frames}}
+@keyframes exPulse{0%,100%{box-shadow:0 0 0 0 rgba(201,169,97,.5)}50%{box-shadow:0 0 0 10px rgba(201,169,97,0)}}`}</style>
+      <div>
+        <div
+          style={{
+            fontSize: 30,
+            fontWeight: 800,
+            lineHeight: 1.1,
+            background: "linear-gradient(90deg,#C9A961 0%,#F3E2B3 25%,#C9A961 50%,#F3E2B3 75%,#C9A961 100%)",
+            backgroundSize: "200% 100%",
+            WebkitBackgroundClip: "text",
+            backgroundClip: "text",
+            color: "transparent",
+            animation: "exShine 4s linear infinite",
+          }}
+        >
+          Executive Search
+        </div>
+        <div style={{ marginTop: 8, fontSize: 16, color: "rgba(255,255,255,.75)" }}>
+          {es
+            ? "En cualquier sector y con total confidencialidad, encontramos a tu próximo"
+            : "Across every sector, in full confidence, we find your next"}
+        </div>
+        <span style={{ display: "block", height: "1.4em", overflow: "hidden", fontSize: 26, marginTop: 4 }} aria-label={roles.join(", ")}>
+          <span style={{ display: "flex", flexDirection: "column", animation: `exRoll ${n * 2}s cubic-bezier(.7,0,.3,1) infinite` }}>
+            {all.map((r, i) => (
+              <span key={i} style={{ height: "1.4em", lineHeight: "1.4em", fontWeight: 800, color: "#fff", whiteSpace: "nowrap" }}>
+                {r}
+              </span>
+            ))}
+          </span>
+        </span>
+      </div>
+      <a
+        href="#contact"
+        className="self-start md:self-auto"
+        style={{
+          flexShrink: 0,
+          background: "#C9A961",
+          color: "#0b0f1c",
+          fontWeight: 700,
+          fontSize: 15,
+          padding: "13px 22px",
+          borderRadius: 999,
+          animation: "exPulse 2.4s ease-in-out infinite",
+        }}
+      >
+        {es ? "Hablemos →" : "Let's talk →"}
+      </a>
+    </div>
   );
 }
