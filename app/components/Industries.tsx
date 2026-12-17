@@ -5,7 +5,6 @@ import { motion, useAnimation, AnimatePresence, useInView } from "framer-motion"
 import { Card, CardContent } from "@/components/ui/card";
 import { useState, useRef, useEffect } from "react";
 import { EmailOptionsModal } from "./EmailOptionsModal";
-import Image from "next/image";
 
 const industries = [
   {
@@ -107,7 +106,7 @@ export default function Industries() {
   }, [isAutoScrollEnabled]);
 
   const handleIndustryExplore = (index: number) => {
-    const industryNames = ["Software", "Hardware", "Construction", "Logistics"];
+    const industryNames = ["Software", "Hardware", "Construction", "Energy"];
     const industryName = industryNames[index % industries.length];
     window.location.href = `/careers?industry=${industryName}`;
   };
@@ -162,34 +161,9 @@ export default function Industries() {
                     <Card className={`h-full overflow-hidden rounded-3xl transition-all duration-300 border-2 ${isHovered ? `shadow-xl -translate-y-1 ${industry.borderColor}` : 'border-transparent shadow-md'}`}>
                       <CardContent className={`${industry.bgColor} p-6 md:p-8 h-full flex flex-col`}>
                         <div className="flex flex-col items-center text-center h-full">
-                          <div className={`w-20 h-20 md:w-16 md:h-16 rounded-full mb-6 bg-gradient-to-br ${industry.color} flex items-center justify-center overflow-hidden shadow-sm`}>
-                            <Image src={industry.image} alt={t(industry.titleKey)} width={80} height={80} className="w-full h-full object-cover" />
-                          </div>
-                          <h3 className="text-2xl md:text-xl font-bold mb-3">{t(industry.titleKey)}</h3>
+                          <h3 className="text-2xl md:text-xl font-bold mb-3 mt-2">{t(industry.titleKey)}</h3>
                           <p className="text-gray-600 text-base md:text-sm mb-6 line-clamp-4">{t(industry.descriptionKey)}</p>
-                          <div className="w-full space-y-4 mb-6 flex-grow flex flex-col justify-center">
-                            <div className="grid grid-cols-3 gap-2 border-y border-gray-200/50 py-6 md:py-4">
-                              <div>
-                                <div className={`text-xl md:text-lg font-bold ${industry.iconColor}`}>{industry.stats.placements}+</div>
-                                <div className="text-[10px] md:text-[9px] uppercase text-gray-500">Placements</div>
-                              </div>
-                              <div>
-                                <div className={`text-xl md:text-lg font-bold ${industry.iconColor}`}>{industry.stats.companies}+</div>
-                                <div className="text-[10px] md:text-[9px] uppercase text-gray-500">Companies</div>
-                              </div>
-                              <div>
-                                <div className={`text-xl md:text-lg font-bold ${industry.iconColor}`}>{industry.stats.retention}%</div>
-                                <div className="text-[10px] md:text-[9px] uppercase text-gray-500">Retention</div>
-                              </div>
-                            </div>
-                            <div className="flex flex-wrap justify-center gap-2">
-                              {industry.technologies.map((tech, i) => (
-                                <span key={i} className={`px-3 py-1 text-xs md:text-[10px] rounded-md ${industry.bgColor} ${industry.iconColor} border ${industry.borderColor} font-medium`}>
-                                  {tech}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
+                          <div className="flex-grow" />
                           <button
                             onClick={(e) => { e.stopPropagation(); handleIndustryExplore(index); }}
                             className={`w-full py-4 md:py-3 rounded-xl text-base md:text-sm font-bold text-white bg-gradient-to-r ${industry.color} shadow-lg hover:scale-[1.02] transition-transform`}

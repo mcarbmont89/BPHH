@@ -419,8 +419,8 @@ export const translations = {
         description: "Find the professionals shaping the future of our cities, from smart building engineers to project managers.",
       },
       logistics: {
-        title: "Finance & Fintech",
-        description: "Source top finance professionals and fintech innovators driving the future of banking and investment.",
+        title: "Energy (Data Centers)",
+        description: "We find the engineers and leaders who design, build and run the data centers and energy infrastructure powering AI.",
       },
       expertise: {
         title: "Specialized Recruitment Expertise",
@@ -1354,8 +1354,8 @@ export const translations = {
         description: "Encontramos los profesionales que dan forma al futuro de nuestras ciudades, desde ingenieros de edificios inteligentes hasta gestores de proyectos.",
       },
       logistics: {
-        title: "Finanzas & Fintech",
-        description: "Conectamos a los mejores profesionales financieros e innovadores fintech que impulsan el futuro de la banca y la inversión.",
+        title: "Energía (Data Centers)",
+        description: "Encontramos a los ingenieros y directivos que diseñan, construyen y operan los data centers y la infraestructura energética que mueve la IA.",
       },
       expertise: {
         title: "Experiencia en reclutamiento especializado",
