@@ -46,9 +46,9 @@ export default function Industries() {
                 onFocus={() => setActive(i)}
                 className="group relative block shrink-0 overflow-hidden rounded-[28px] shadow-2xl ring-1 ring-black/10 transition-all duration-500 ease-out"
                 style={{
-                  width: 300,
-                  height: 460,
-                  marginLeft: i === 0 ? 0 : -70,
+                  width: 320,
+                  height: 480,
+                  marginLeft: i === 0 ? 0 : -48,
                   zIndex: isActive ? 50 : 10 + i,
                   transform: isActive
                     ? "translateY(-18px) rotate(0deg) scale(1.05)"
@@ -56,7 +56,7 @@ export default function Industries() {
                   transformOrigin: "bottom center",
                 }}
               >
-                <Card ind={ind} t={t} />
+                <Card ind={ind} t={t} padRight={i < industries.length - 1} />
               </a>
             );
           })}
@@ -80,7 +80,7 @@ export default function Industries() {
   );
 }
 
-function Card({ ind, t }: { ind: (typeof industries)[number]; t: (k: string) => string }) {
+function Card({ ind, t, padRight = false }: { ind: (typeof industries)[number]; t: (k: string) => string; padRight?: boolean }) {
   return (
     <>
       <img
@@ -95,7 +95,7 @@ function Card({ ind, t }: { ind: (typeof industries)[number]; t: (k: string) => 
         className="absolute inset-0"
         style={{ background: "linear-gradient(180deg, rgba(10,14,30,0.15) 0%, rgba(10,14,30,0.35) 40%, rgba(10,14,30,0.92) 100%)" }}
       />
-      <div className="absolute inset-x-0 bottom-0 p-7 text-white">
+      <div className="absolute inset-x-0 bottom-0 p-7 text-white" style={padRight ? { paddingRight: 64 } : undefined}>
         <h3 className="text-2xl font-bold leading-tight mb-3">{t(ind.titleKey)}</h3>
         <p className="text-sm leading-relaxed text-white/80 mb-6">{t(ind.descriptionKey)}</p>
         <span className="inline-flex items-center gap-2 text-sm font-semibold border-b border-white/60 pb-1">
