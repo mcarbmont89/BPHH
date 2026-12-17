@@ -3,6 +3,7 @@
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
+import { openContact } from "./LeadForm";
 
 const img = (id: string, w: number) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&h=${Math.round(w * 1.5)}&q=75`;
@@ -170,6 +171,7 @@ function ExecutiveSearch() {
       </div>
       <a
         href="#contact"
+        onClick={(e) => { e.preventDefault(); openContact("executive"); }}
         className="self-start md:self-auto"
         style={{
           flexShrink: 0,
